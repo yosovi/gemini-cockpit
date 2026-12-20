@@ -1,0 +1,28 @@
+# Build outputs & binaries
+bin/
+dist/
+desktop/dist/
+desktop/node_modules/
+*.exe
+*.dll
+*.sys
+*.zip
+
+# Third-party WinDivert archive (download via scripts/fetch-windivert.ps1)
+assets/windivert/
+
+# Logs & temp files
+*.log
+*.tmp
+*.bak
+*.bak-*
+_tmp_*
+
+# Local runtime state & secrets (never commit!)
+.env
+.env.*
+config.json
+runtime.json
+journal.json
+profiles/
+backup_last/
