@@ -18,7 +18,7 @@ $env:CGO_ENABLED = "0"
 go test -v ./...
 if ($LASTEXITCODE -ne 0) { Pop-Location; throw "Go tests failed" }
 New-Item -ItemType Directory -Force -Path (Join-Path $Root "bin") | Out-Null
-go build -ldflags="-s -w" -o (Join-Path $Root "bin\gemini-cockpit-core.exe") .\cmd\cockpit-core
+go build -trimpath -ldflags="-s -w" -o (Join-Path $Root "bin\gemini-cockpit-core.exe") .\cmd\cockpit-core
 if ($LASTEXITCODE -ne 0) { Pop-Location; throw "Go build failed" }
 Pop-Location
 
