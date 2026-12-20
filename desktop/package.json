@@ -1,6 +1,7 @@
 {
   "name": "gemini-cockpit-desktop",
   "version": "0.1.0",
+  "author": "yosovi",
   "description": "Cockpit Tools style account switcher, WinDivert per-app proxy, MCP server, and L1 LAN console for Google Gemini Windows Client.",
   "main": "electron/main.cjs",
   "scripts": {
@@ -21,5 +22,46 @@
     "electron": "^36.2.0",
     "typescript": "^5.8.3",
     "vite": "^6.3.5"
+  },
+  "build": {
+    "appId": "com.yosovi.gemini-cockpit",
+    "productName": "Gemini Cockpit",
+    "directories": {
+      "output": "../release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "../bin/gemini-cockpit-core.exe",
+        "to": "core/gemini-cockpit-core.exe"
+      },
+      {
+        "from": "../bin/windivert",
+        "to": "core/windivert"
+      }
+    ],
+    "win": {
+      "icon": "../assets/gemini-cockpit.ico",
+      "target": [
+        {
+          "target": "zip",
+          "arch": ["x64"]
+        },
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ],
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true
+    }
   }
 }
